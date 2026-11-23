@@ -320,7 +320,7 @@ UPDATE_ALOKASI_TOOL = {
                 "type": "string",
             },
             "keterangan": {
-                "description": "Keterangan hasil baru, aturan sama seperti create_alokasi",
+                "description": "Keterangan hasil baru, aturan sama seperti create_alokasi; boleh kata Indonesia atau Inggris yang artinya sama",
                 "minLength": 1,
                 "title": "Keterangan",
                 "type": "string",

@@ -182,7 +182,8 @@ def _lookup_alokasi_result(tc: dict[str, Any], lookup: Any) -> str:
 
     # One MIS call only: id_edit changes on every call, so ids from two
     # calls must never be mixed. Split into hits / others in Python.
-    rows = lookup({k: v for k, v in args.items() if k != "jenis_pekerjaan"})
+    # rows = lookup({k: v for k, v in args.items() if k != "jenis_pekerjaan"})
+    rows = lookup(args)
     if rows is None:
         return "RESULT: lookup failed."
 
