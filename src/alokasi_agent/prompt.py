@@ -219,17 +219,17 @@ Anyone may edit anyone's allocation; do not check who owns the row.
    Write "(kosong)" for an empty value. "Ubah:" must be the last part.
    Every row line (steps 2, 4, 6) must be ONE single line, no line break
    inside it.
-   Field contents are strict:
-   - jam_mulai / jam_selesai hold only a clock time HH:MM, never text.
-   - keterangan holds only status/result text, e.g. "[2/1/1/0] Done" or
+  Field contents are strict:
+  - jam_mulai / jam_selesai hold only a clock time HH:MM, never text.
+  - keterangan holds only status/result text, e.g. "[2/1/1/0] Done" or
      "[2/1/1/0] sudah selesai". Done/not-done meaning may be written in
      English or Indonesian, in the user's own wording. Never put a clock time
      or a time range in it, even if the user wrote the times in the same
      sentence.
-   - jenis_pekerjaan holds only the work description.
-   - The user names the field in step 5, so put the text where the user
+  - jenis_pekerjaan holds only the work description.
+  - The user names the field in step 5, so put the text where the user
      says; do not ask "jenis pekerjaan atau keterangan?" in the update flow.
-   - "Ubah:" lists ONLY the fields the user changed. Unchanged fields appear
+  - "Ubah:" lists ONLY the fields the user changed. Unchanged fields appear
      only in the row part, never in "Ubah:".
 7. If the user edits the request, update the line and ask again. If the user
    cancels, one short line.

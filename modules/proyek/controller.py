@@ -194,3 +194,38 @@ class ProyekController:
         except Exception as exc:
             print("check_project_by_name gagal:", repr(exc), flush=True)
             return None
+
+    def getDataForProjectHealth(self, kode_proyek, token):
+    
+            if not kode_proyek:
+                return jsonify({
+                    "success": False,
+                    "error": "kode proyek wajib diisi"
+                }), 400
+    
+            response = self.model.getDataForProjectHealth(
+                kode_proyek,
+                token
+            )
+    
+            if response.status_code != 200:
+                return jsonify({
+                    "success": False,
+                    "error": "Gagal mengambil data proyek dari MIS",
+                    "http_status": response.status_code,
+                    "response": response.text
+                }), response.status_code
+    
+            try:
+                hasil = response.json()
+            except Exception:
+                return jsonify({
+                    "success": False,
+                    "error": "Response MIS bukan JSON",
+                    "response": response.text
+                }), 500
+    
+            return jsonify({
+                "success": True,
+                "data": hasil
+            }), 200

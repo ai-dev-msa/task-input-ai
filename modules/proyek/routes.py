@@ -41,3 +41,13 @@ def getProyekWINByYear():
         tahun,
         token
     )
+
+@proyek_bp.route("/getDataForProjectHealth", methods=["GET"])
+def getDataForProjectHealth():
+    kode_proyek = request.args.get("kode_proyek")
+    token = get_erp_token()
+
+    return controller.getDataForProjectHealth(
+        kode_proyek,            
+        token
+    )
