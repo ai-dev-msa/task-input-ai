@@ -1,0 +1,239 @@
+from datetime import datetime
+
+def get_project_context(processed_data):
+  duration_data = processed_data.get("duration")
+
+  if not isinstance(duration_data, dict):
+    duration_data = {}
+
+  return {
+    "status_project": duration_data.get("status_project")
+  }
+
+
+def evaluate_duration(processed_data):
+    duration_data = processed_data.get("duration")
+
+    if not isinstance(duration_data, dict):
+        return {
+            "status": "insufficient_data",
+            "finding": "Duration data is unavailable."
+        }
+
+    status_project = duration_data.get("status_project")
+    keterlambatan = duration_data.get("keterlambatan_hari")
+    start_date = duration_data.get("tanggal_start_aktual")
+    deadline_value = duration_data.get("deadline")
+
+    if not start_date or not deadline_value:
+        return {
+            "status": "insufficient_data",
+            "finding": "Project start date or deadline is missing."
+        }
+
+    # Completed project
+    if status_project == "close":
+        if keterlambatan is None:
+            return {
+                "status": "insufficient_data",
+                "finding": "Historical delay data is unavailable."
+            }
+
+        if keterlambatan > 0:
+            return {
+                "status": "historical_delay",
+                "delay_days": keterlambatan
+            }
+
+        return {
+            "status": "completed_on_time",
+            "delay_days": 0
+        }
+
+    # Ongoing project
+    ongoing_statuses = [
+        "survey", "start", "commisioning", "reporting"
+    ]
+
+    if status_project in ongoing_statuses:
+        try:
+            deadline = datetime.strptime(
+                deadline_value[:10], "%Y-%m-%d"
+            ).date()
+        except (ValueError, TypeError):
+            return {
+                "status": "insufficient_data",
+                "finding": "Deadline format is invalid."
+            }
+
+        today = datetime.today().date()
+
+        if today > deadline:
+            return {
+                "status": "overdue",
+                "overdue_days": (today - deadline).days
+            }
+
+        return {
+            "status": "within_deadline"
+        }
+
+    # Work completed, payment still pending
+    payment_pending_statuses = [
+        "bast", "pra-invoice", "invoice",
+        "retensi", "invoice retensi"
+    ]
+
+    if status_project in payment_pending_statuses:
+        return {
+            "status": "work_completed_pending_payment"
+        }
+
+    # Other lifecycle statuses
+    if status_project == "hold":
+        return {"status": "on_hold"}
+
+    if status_project == "batal":
+        return {"status": "cancelled"}
+
+    return {
+        "status": "unknown_project_status",
+        "finding": "Project lifecycle status is not recognized."
+    }
+
+
+def evaluate_progress(processed_data):
+    progress_data = processed_data.get("progress")
+
+    if not isinstance(progress_data, dict):
+        return {
+            "status": "insufficient_data",
+            "finding": "Progress data is unavailable."
+        }
+
+    progress_value = progress_data.get("persentase")
+
+    if progress_value is None:
+        return {
+            "status": "insufficient_data",
+            "finding": "Project progress is not available."
+        }
+
+    try:
+        progress = float(
+            str(progress_value).replace("%", "").replace(",", ".").strip()
+        )
+    except (ValueError, TypeError):
+        return {
+            "status": "invalid_data",
+            "finding": "Project progress is not a valid number."
+        }
+
+    if not 0 <= progress <= 100:
+        return {
+            "status": "invalid_data",
+            "finding": "Project progress is outside the 0–100% range."
+        }
+
+    if progress == 100:
+        return {
+            "status": "completed",
+            "progress": progress
+        }
+
+    if progress == 0:
+        return {
+            "status": "no_progress_recorded",
+            "progress": progress
+        }
+
+    return {
+        "status": "in_progress",
+        "progress": progress
+    }
+
+def calculate_material_ratio(numerator, denominator):
+    if denominator > 0:
+        return (numerator / denominator) * 100
+
+    if denominator == 0 and numerator > 0:
+        return 100.0
+
+    return None
+
+
+def calculate_material_score(ratio):
+    if ratio is None:
+        return None
+
+    if ratio <= 0:
+        return 100
+    elif ratio <= 2:
+        return 90
+    elif ratio <= 5:
+        return 75
+    elif ratio <= 10:
+        return 50
+    elif ratio <= 20:
+        return 25
+    else:
+        return 0
+
+
+def evaluate_material(processed_data):
+    material_data = processed_data.get("material")
+
+    if not isinstance(material_data, dict):
+        return {
+            "status": "insufficient_data",
+            "finding": "Material data is unavailable"
+        }
+
+    totals = material_data.get("total_gi_gr_gireal_qc_reject_selisih")
+
+    if not isinstance(totals, dict):
+        return {
+            "status": "insufficient_data",
+            "finding": "Material total are unavailable."
+        }
+
+    required_fields = [
+        "total_gi",
+        "total_gi_real",
+        "total_gr",
+        "total_reject",
+        "total_selisih"
+    ]
+
+    if any(totals.get(field) is None for field in required_fields):
+        return {
+            "status": "insufficient_data",
+            "finding": "Some material totals are missing"
+        }
+
+    try:
+        total_gi = float(totals["total_gi"])
+        total_gi_real = float(totals["total_gi_real"])
+        total_gr = float(totals["total_gr"])
+        total_reject = float(totals["total_reject"])
+        total_selisih = float(totals["total_selisih"])
+    except (ValueError, TypeError):
+        return {
+            "status": "invalid_data",
+            "finding": "Material totals contain invalid values"
+        }
+
+    values = [total_gi, total_gi_real, total_gr, total_reject, total_selisih]
+
+    if any(value < 0 for value in values):
+        return {
+            "status": "invalid_data",
+            "finding": "Material totals cannot be negative"
+        }
+
+    return {
+        "status": "evaluated",
+        "gr_ratio": calculate_material_ratio(total_gr, total_gi),
+        "reject_ratio": calculate_material_ratio(total_reject, total_gi_real),
+        "selisih_ratio": calculate_material_ratio(total_selisih, total_gi_real)
+    }
