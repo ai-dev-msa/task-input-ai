@@ -298,3 +298,55 @@ def evaluate_material(processed_data):
         "material_score": material_score,
         "weighted_material_score": weighted_material_score
     }
+
+def is_high_load(jumlah_jenis_pekerjaan, jumlah_boq):
+    return jumlah_jenis_pekerjaan > 3 and jumlah_boq > 5
+
+def count_high_load(people):
+    counter = 0
+
+    for person in people:
+        if is_high_load(person["jumlah_jenis_pekerjaan"], person["jumlah_boq"]):
+            counter += 1
+    return counter
+
+def calculate_pressure_score(high_load_count, jumlah_manpower):
+    if jumlah_manpower == 0:
+        return None
+
+    percentage = (high_load_count / jumlah_manpower) * 100
+    final_percentage = 100 - percentage
+    
+    return final_percentage
+
+def is_project_overloaded(high_load_count, jumlah_manpower):
+    return jumlah_manpower > 3 and high_load_count >= 1 
+
+def evaluate_pressure(processed_data):
+    pressure_data = processed_data.get("pressure")
+
+    if not isinstance(pressure_data, dict):
+        return {
+            "status": "insufficient_data",
+            "finding": "Pressure data is unavailable."
+        }
+
+    jumlah_manpower = pressure_data.get("jumlah_manpower")
+    people = pressure_data.get("detail_manpower")  
+
+    if not jumlah_manpower or not people:
+        return {
+            "status": "insufficient_data",
+            "finding": "No manpower is recorded."
+        }
+
+    high_load_count = count_high_load(people)
+    pressure_score = calculate_pressure_score(high_load_count, jumlah_manpower)
+    overloaded = is_project_overloaded(high_load_count, jumlah_manpower)
+
+    return {
+        "status": "evaluated",
+        "high_load_count": high_load_count,
+        "pressure_score": pressure_score,
+        "is_overloaded": overloaded
+    }
