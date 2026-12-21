@@ -179,6 +179,38 @@ def calculate_material_score(ratio):
     else:
         return 0
 
+def calculate_material_score_total(component_scores):
+    weights = {
+        "gr": 0.30,
+        "reject": 0.30,
+        "selisih": 0.40
+    }
+
+    active_scores = {
+        name: score
+        for name, score in component_scores.items()
+        if score is not None
+    }
+
+    if not active_scores:
+        return None
+
+    active_weight = sum(
+        weights[name] for name in active_scores
+    )
+
+    total_score = sum(
+        active_scores[name] * weights[name]
+        for name in active_scores
+    )
+
+    return total_score / active_weight
+
+def calculate_weighted_material_score(material_score):
+    if material_score is None:
+        return None
+
+    return (material_score / 100) * 20
 
 def evaluate_material(processed_data):
     material_data = processed_data.get("material")
@@ -231,9 +263,31 @@ def evaluate_material(processed_data):
             "finding": "Material totals cannot be negative"
         }
 
+    gr_ratio = calculate_material_ratio(total_gr, total_gi)
+    reject_ratio = calculate_material_ratio(total_reject, total_gi_real)
+    selisih_ratio = calculate_material_ratio(total_selisih, total_gi_real)
+
+    gr_score = calculate_material_score(gr_ratio)
+    reject_score = calculate_material_score(reject_ratio)
+    selisih_score = calculate_material_score(selisih_ratio)
+
+    component_scores = {
+        "gr": gr_score,
+        "reject": reject_score,
+        "selisih": selisih_score
+    }
+
+    material_score = calculate_material_score_total(component_scores)
+    weighted_material_score = calculate_weighted_material_score(material_score)
+    
     return {
         "status": "evaluated",
-        "gr_ratio": calculate_material_ratio(total_gr, total_gi),
-        "reject_ratio": calculate_material_ratio(total_reject, total_gi_real),
-        "selisih_ratio": calculate_material_ratio(total_selisih, total_gi_real)
+        "gr_ratio": gr_ratio,
+        "reject_ratio": reject_ratio,
+        "selisih_ratio": selisih_ratio,
+        "gr_score": gr_score,
+        "reject_score": reject_score,
+        "selisih_score": selisih_score,
+        "material_score": material_score,
+        "weighted_material_score": weighted_material_score
     }
