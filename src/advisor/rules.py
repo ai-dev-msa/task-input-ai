@@ -278,6 +278,13 @@ def evaluate_material(processed_data):
     }
 
     material_score = calculate_material_score_total(component_scores)
+
+    if material_score is None:
+        return {
+            "status": "insufficient_data",
+            "finding": "No material activity is recorded"
+        }
+
     weighted_material_score = calculate_weighted_material_score(material_score)
     
     return {
