@@ -306,6 +306,27 @@ def chat():
             "history": data.get("history") or []
         })
 
+from advisor.advisor import run_advisor
+
+get_project_health = proyek_controller.get_project_health
+
+@app.route("/advisor", methods=["GET"])
+def advisor():
+    kode_proyek = request.args.get("kode_proyek")
+
+    if not kode_proyek:
+        return jsonify({"success": False, "error": "kode proyek wajib diisi"}), 400
+
+    data = get_project_health(kode_proyek)
+
+    if data is None:
+        return jsonify({"success": False, "error": "Data proyek tidak valid"}), 502
+
+    advice = run_advisor(data)
+
+    return jsonify({"success": True, "advice": advice})
+
+
 # tambahan ihsan 2 11 2026 (ini berfungsi buat misal abis ngubah script ga perlu restart server)
 if __name__ == "__main__":
 

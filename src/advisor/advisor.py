@@ -1,12 +1,11 @@
 import json
 
-from dotenv import load_dotenv
 from alokasi_agent.llm import complete
 
 from advisor.data_processor import process_project_health
 from advisor.rules import evaluate_project
 
-def ask_advisor(findings):
+def generate_advice(findings):
   messages = [
     {
       "role": "system",
@@ -20,10 +19,10 @@ def ask_advisor(findings):
   response = complete(messages)
   return response["choices"][0]["message"]["content"]
 
-if __name__ == "__main__":
-  load_dotenv()
+def run_advisor(response_data):
+  processed_data = process_project_health(response_data)
+  if processed_data is None:
+    return None
+  findings = evaluate_project(processed_data)
 
-  with open("advisor/sample.json") as file:
-    raw = json.loa
-
-  print(ask_advisor(fake_findings))
+  return generate_advice(findings)

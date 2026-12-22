@@ -229,3 +229,16 @@ class ProyekController:
                 "success": True,
                 "data": hasil
             }), 200
+
+    def get_project_health(self, kode_proyek):
+        try:
+            token = get_erp_token()
+            response, status = self.getDataForProjectHealth(kode_proyek, token)
+
+            if status != 200:
+                return None
+            return response.get_json()
+
+        except Exception as exc:
+            print("get_project_health gagal:", repr(exc), flush=True)
+            return None
