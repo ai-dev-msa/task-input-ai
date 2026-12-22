@@ -86,7 +86,8 @@ def evaluate_duration(processed_data):
 
     if status_project in payment_pending_statuses:
         return {
-            "status": "work_completed_pending_payment"
+            "status": "work_completed_pending_payment",
+            "delay_days": keterlambatan
         }
 
     # Other lifecycle statuses
@@ -394,11 +395,51 @@ def evaluate_invoicing(processed_data):
         "cap": cap
     }
 
+def calculate_profit_loss_score(persentase):
+    if persentase is None:
+        return None
+    score = (persentase + 100) / 2
+
+    return max(0, min(100, score))
+
+def evaluate_profit_loss(processed_data):
+    profit_loss_data = processed_data.get("profit_loss")
+
+    if not isinstance (profit_loss_data , dict):
+        return {"status": "insufficient_data", "finding": "Profit loss data is unavailable"}
+
+    profit_loss = profit_loss_data.get("profit_loss")
+    profit_loss_percentage = profit_loss_data.get("profit_loss_percentage")
+    gross_profit = profit_loss_data.get("gross_profit")
+
+    if profit_loss is None or profit_loss_percentage is None or gross_profit is None:
+        return {"status": "insufficient_data", "finding": "Profit loss values are missing"}
+    
+    if profit_loss < 0:
+        status = "loss"
+    elif profit_loss == 0:
+        status = "break_even"
+    else:
+        status = "profit"
+
+    if gross_profit < 0:
+        score = None
+    else:
+        score = calculate_profit_loss_score(profit_loss_percentage)
+
+    return {
+        "status": status,
+        "profit_loss": profit_loss,
+        "score": score
+    }
+
+
 def evaluate_project(processed_data):
     return {
         "duration": evaluate_duration(processed_data),
         "progress": evaluate_progress(processed_data),
         "material": evaluate_material(processed_data),
         "pressure": evaluate_pressure(processed_data),
-        "invoicing": evaluate_invoicing(processed_data)
+        "invoicing": evaluate_invoicing(processed_data),
+        "profit_loss": evaluate_profit_loss(processed_data)
     }
