@@ -351,10 +351,54 @@ def evaluate_pressure(processed_data):
         "is_overloaded": overloaded
     }
 
+def calculate_invoicing_score(persentase_terlambat):
+    if persentase_terlambat is None:
+        return None
+    score = 100 - persentase_terlambat
+
+    return max(0, min(100, score))
+
+def calculate_invoice_cap(jumlah_terlambat, maksimal_keterlambatan, overdue_3_bulan):
+    if overdue_3_bulan > 0 or maksimal_keterlambatan > 90:
+        return 49
+    if jumlah_terlambat > 0:
+        return 69
+    return 100
+
+def evaluate_invoicing(processed_data):
+    profit_loss_data = processed_data.get("profit_loss")
+    if not isinstance(profit_loss_data, dict):
+        return {"status": "insufficient_data", "finding": "invoicing data is unavailable"}
+
+    invoicing = profit_loss_data.get("invoicing_punctuality")
+    if not isinstance(invoicing, dict) or not invoicing.get("jumlah_invoice"):
+        return {"status": "insufficient_data", "finding": "No invoice is recorded"}
+
+    persentase = invoicing.get("persentase_invoice_terlambat")
+    jumlah_terlambat = invoicing.get("invoice_terlambat")
+    maksimal = invoicing.get("maksimal_keterlambatan")
+    overdue = invoicing.get("invoice_overdue_lebih_3_bulan")
+
+    if persentase is None or jumlah_terlambat is None or maksimal is None or overdue is None:
+        return {"status": "insufficient_data", "finding": "Insufficient data"}
+
+    status = "late_invoice" if jumlah_terlambat > 0 else "on_time"
+    score = calculate_invoicing_score(persentase)
+    cap = calculate_invoice_cap(jumlah_terlambat, maksimal, overdue)
+
+    return {
+        "status": status,
+        "jumlah_terlambat": jumlah_terlambat,
+        "maksimal_keterlambatan": maksimal,
+        "score": score,
+        "cap": cap
+    }
+
 def evaluate_project(processed_data):
     return {
         "duration": evaluate_duration(processed_data),
         "progress": evaluate_progress(processed_data),
         "material": evaluate_material(processed_data),
-        "pressure": evaluate_pressure(processed_data)
+        "pressure": evaluate_pressure(processed_data),
+        "invoicing": evaluate_invoicing(processed_data)
     }
