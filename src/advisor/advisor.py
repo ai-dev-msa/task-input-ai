@@ -3,6 +3,9 @@ import json
 from dotenv import load_dotenv
 from alokasi_agent.llm import complete
 
+from advisor.data_processor import process_project_health
+from advisor.rules import evaluate_project
+
 def ask_advisor(findings):
   messages = [
     {
@@ -20,9 +23,7 @@ def ask_advisor(findings):
 if __name__ == "__main__":
   load_dotenv()
 
-  fake_findings = {
-    "duration": {"status": "overdue", "overdue_days": 10},
-    "material": {"status": "insufficient_data"}
-  }
+  with open("advisor/sample.json") as file:
+    raw = json.loa
 
   print(ask_advisor(fake_findings))

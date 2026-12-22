@@ -350,3 +350,11 @@ def evaluate_pressure(processed_data):
         "pressure_score": pressure_score,
         "is_overloaded": overloaded
     }
+
+def evaluate_project(processed_data):
+    return {
+        "duration": evaluate_duration(processed_data),
+        "progress": evaluate_progress(processed_data),
+        "material": evaluate_material(processed_data),
+        "pressure": evaluate_pressure(processed_data)
+    }
