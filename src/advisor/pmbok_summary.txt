@@ -1,0 +1,437 @@
+## Project Management Definition
+Project management is the application of knowledge, skills, tools, and techniques to project activities to meet or exceed the intended value. (PMBOK 8, Glossary, printed p. 271.)
+Example
+Fiber optic network rollout: Coordinate field crews, contractors, permits, equipment, schedule, quality, and safety, etc.
+IoT monitoring deployment: Align customer requirements, device selection, integration, cybersecurity, testing, etc.
+Network management software implementation: Manage licensing, configuration, data migration, customer training, etc.
+
+WHY: The needs to manage project efficiently
+HOW: Project Management Body of Knowledge
+WHAT: Project Management Plan
+What is PMBOK?
+PMBOK stands for Project Management Body of Knowledge. It is a collection of globally recognized principles, practices, processes, tools, and techniques for managing projects, published by the Project Management Institute (PMI).
+ 
+## The 40 Processes of PMBOK 8 
+Governance
+- Initiate Project or phase.
+- Integrate & Align Project Plans
+- Plan Sourcing Strategy
+- Manage Project Execution
+- Manage Quality Assurance
+- Manage Project Knowledge
+- Monitor & Control Project Performance
+- Assess & Implement Changes
+- Close Project or Phase
+
+Scope
+- Plan Scope Management
+- Elicit & Analyze requirement 
+- Define Scope
+- Develop scope structure
+- Monitor and Control Scope
+- Validate Scope
+
+Schedule
+- Plan Schedule Management
+- Develop Schedule
+- Monitor and Control Schedule
+
+Finance
+- Plan Financial Management
+- Estimate Costs
+- Develop Budget
+- Monitor and Control Finances
+
+Stakeholders
+- Identify Stakeholders
+- Plan Stakeholder Engagement
+- Plan Communications Management
+- Manage Stakeholder Engagement
+- Manage Communications
+- Monitor Stakeholder Engagement
+- Monitor Communications
+
+Resources
+- Plan Resource Management
+- Estimate Resources
+- Acquire Resources
+- Lead the Team
+- Monitor & Control Resourcing
+
+Risk
+- Plan Risk Management
+- Identify Risks
+- Perform Risk Analysis
+- Plan Risk Responses
+- Implement Risk Responses
+- Monitor Risks
+
+## Governance
+Governance: Keeping Projects Aligned, Accountable, and Valuable
+Project governance is the framework, functions, and processes that guide project decisions and activities to optimize value delivery. 
+
+Main objectives of governance 
+Align the governance framework with organizational strategic and operational goals and ethical principles
+Define decision-making, oversight, and control responsibilities 
+Ensure communication and coordination among stakeholders 
+Monitor dependencies, risks, issues, and escalations 
+Continuously assess and improve the governance framework 
+Balance competing project demands 
+Protect and enhance the project’s value proposition
+Tailor processes to project objectives 
+Manage interdependencies among Performance Domains 
+Cancel or terminate a project when necessary
+Maintain regulatory and legal compliance 
+Examine alternative approaches 
+Incorporate feedback mechanisms
+
+Three core components of effective governance
+Target metrics aligned with organizational strategic goals. 
+Signaling or alarm mechanisms that indicate whether the project is progressing toward its goals. 
+Feedback mechanisms that allow decision-makers to evaluate decisions, learn, and improve. 
+
+Example of governance metrics
+- Return on investment.
+- Due-date performance.
+- Whether the integrated project baseline provides the highest possible value.
+
+Governance: Keeping Projects Aligned, Accountable, and Valuable 
+Leading Indicators
+Leading indicators reveal emerging changes or trends and provide early warnings before performance exceeds its tolerance threshold.
+
+Lagging Indicators
+Lagging indicators measure completed deliverables, past events, or historical performance. 
+
+Project size
+Number of items in the backlog
+Lack of a risk management process
+Unavailable or disengaged stakeholders
+Poorly defined project success criteria
+Number of deliverables completed 
+Schedule variance 
+Cost variance
+Resources consumed
+
+Governance provides the direction, while SMART criteria convert that direction into clear and trackable project objectives.
+SMART:
+- Specific: create a clear, concise goal
+- Measurable: Ensure you can measure progress
+- Achievable: Ensure you can achieve the goal
+- Relevant: Does the goal align with your business
+- Time-bound: Make sure your goal has a deadline
+
+Governance Model
+- Structured Governance: This model is commonly associated with projects using a more predictive approach.
+- Self Governance: Governance responsibilities may be distributed among project managers or team members.
+- Hybrid Governance: PMBOK 8 recognizes that governance may be structured, self-governing, or a combination of both.
+
+The Governance Processes
+1  Initiate Project or phase
+Formally authorize the project or phase and connect it to the business case, expected value, and organizational strategy.
+Key outputs: Project charter, Assumption log
+2  Integrate & Align Project Plans
+Combine the plans developed across the Performance Domains into one coordinated project management plan.  
+Key outputs: Project management plan
+3  Plan Sourcing Strategy
+Determine whether project work and deliverables should be produced internally, obtained externally, or delivered through a combination of both. 
+Key outputs: Sourcing strategy plan, Insourcing or outsourcing decisions, Source selection criteria
+4 Manage Project Execution
+Lead and perform the work defined in the project management plan and implement approved changes. 
+Key outputs: Deliverables, Work performance data, Issue log, Change requests, Project management plan updates, Project document updates, Organizational process asset updates
+5 Manage Quality Assurance
+Ensure that project processes are performed consistently with stakeholder expectations, organizational standards, regulations, and policies.
+Key outputs: Quality reports, Change requests, Project management plan updates, Project document updates
+6 Manage Project Knowledge
+Use existing knowledge and create new knowledge to improve project outcomes and contribute to organizational learning. 
+Key outputs: Lesson learned register, Project management updates, Organizational process asset updates
+7 Monitor & Control Project Performance
+Track, review, and report overall project performance against the objectives and plans. 
+Key outputs:  Work performance reports, Change requests, Project management plan updates, Cost and schedule forecast updates, Issue log updates, Lessons learned register updates, Risk register updates
+8 Assess & Implement Changes
+Evaluate proposed project changes, make authorized decisions, implement approved changes, and update the affected plans and documents. 
+Key outputs: Approved change requests, Project management plan updates, Project document updates, Change log updates
+9 Close Project or Phase
+Formally finalize all project, phase, release, iteration, or contract activities and confirm the extent to which value has been delivered.
+Key outputs: Project document updates, Final product, service, or result transition, Final report, Organizational process asset updates
+
+## Scope
+Scope: Delivering All the Work Required, and Only That Work
+Scope ensures the project include all required work and only required work, optimizing cost and schedule. It also covers quality : meeting stakeholder expectations. (PMBOK 8, Sec. 2.2, p. 35)
+Business Case
+Documented economic feasibility study. Projects start from it: costs, benefits, how value is created, success criteria.
+Project Scope
+Work performed to deliver a product, service, or result with specified features. The most important part of the baseline.
+Requirement
+A condition or capability that must be present in a product, service, or result to satisfy a business need.
+Scope Baseline
+Predictive: approved scope documents under formal change control. Adaptive: set at the start of each iteration.
+Product Scope
+Features, functions, and characteristics of what is delivered: what it should look like and what it should do.
+Quality as a Feature
+Quality is part of scope: functional and nonfunctional requirements, e.g. how sturdy and durable a bridge must be.
+Product Backlog
+Dynamic, prioritized list of work items and features that guides adaptive teams.
+Definition of Done
+Checklist of criteria a deliverable must meet before it is ready for the customer.
+Source: PMBOK Guide 8th Ed., Sec. 2.2.1 Key Concepts (printed pp. 35-39).
+
+The 6 Scope Processes: What Each One Does
+1  Plan Scope Management
+Creates the scope management plan: how scope is defined, validated, and controlled. More iterative and collaborative in adaptive projects.
+Key outputs: Scope management plan, requirements management plan
+2  Elicit & Analyze Requirements
+Determines, documents, and manages stakeholder needs. Adaptive: collected as user stories, prioritized in a backlog.
+Key outputs: Requirements documentation
+3  Define Scope
+Detailed or high-level description of project and product, plus quality requirements and standards. Predictive: at the start. Adaptive: each iteration.
+Key outputs: Project scope statement, requirements documentation
+4  Develop Scope Structure
+Breaks deliverables and work into manageable parts: WBS (predictive) or backlog into epics, features, and user stories (agile).
+Key outputs: Scope baseline, WBS, WBS dictionary
+5  Monitor & Control Scope
+Monitors scope status, manages changes to the scope baseline, and measures deliverable quality against standards.
+Key outputs: Quality reports, verified deliverables, change requests
+6  Validate Scope
+Checks the processes used to reach quality standards and formalizes stakeholder acceptance of deliverables.
+Key outputs: Accepted deliverables, change requests
+
+Scope in Predictive vs Adaptive Environments
+Scope baseline
+Predictive: Approved formal scope documents; changes go through formal change control.
+Adaptive: Defined at the start of each iteration from prioritized requirements; the product owner approves changes dynamically.
+Requirements
+Predictive: Documented up front; few changes to initial requirements suggest good understanding.
+Adaptive: User stories in a prioritized backlog; short-term requirements clarified each iteration (rolling wave).
+Scope structure
+Predictive: WBS and WBS dictionary down to work packages.
+Adaptive: Product backlog broken into epics, features, and user stories.
+Define scope
+Predictive: At the start of the project; deliverables structured in the WBS.
+Adaptive: At the start of each iteration; progressively defined through the backlog.
+
+Adaptive/Hybrid: overall expectations are set by scope, schedule, and cost baselines while subteams iterate on backlog items, so it needs even more tailoring.
+Source: PMBOK Guide 8th Ed., Sec. 2.2.1-2.2.3 (printed pp. 38-45).
+
+
+## Schedule
+Project scheduling provides a plan that represents how and when the project will deliver the products, services, and results defined in the project scope. (PMBOK 8, Sec. 2.3, p. 47)
+Project Schedule
+Output of a schedule model that presents linked activities with planned dates, durations, milestones, and resources.
+Estimate
+quantitative assessment of a variable's likely amount or outcome, such as project effort or duration.
+Schedule Baseline
+approved version of a schedule model that can be changed using formal change control procedures
+Schedule Flexibility
+Flexibility is essential for adapting to changes, managing risks, and optimizing resource allocations. 
+Schedule Forecast
+Schedule forecasts are estimates or predictions of conditions and events in the project's future based on information and knowledge. 
+Actual Duration
+The time, in calendar units, between the actual start date of the schedule activity and the data date of the project schedule.
+Project Schedule Network Diagram
+Graphical representation of the logical relationships (also called dependencies) among the project schedule activities.
+Source: PMBOK Guide 8th Ed., Sec. 2.3.1 Key Concepts (printed pp. 47-48).
+
+The Schedule Processes
+1  Plan Schedule Management
+The process of establishing policies, procedures, and documentation for designing, developing, managing, performing, and maintaining the schedule.
+Key outputs: Schedule management plan
+2  Develop Schedule
+The process of analyzing sequences, durations, resource requirements,
+and schedule constraints to create a schedule model for project execution and monitoring and controlling.
+Key outputs: Schedule baseline, Project schedule, Schedule data, Project calendars, Change requests
+3  Monitor & Control Schedule
+The process of monitoring the status of the project to update the project schedule, and managing changes to the schedule baseline or agreed-upon schedule.
+Key outputs:  Work performance Information, Schedule forecasts, Change requests, Project management plan updates
+
+## Finance
+Finance: Funding the Work and Maximizing Value
+Finance addresses the use and allocation of monetary resources: costs, funding, and the value proposition, so the project optimizes value for the organization. (PMBOK 8, Sec. 2.4, p. 58)
+Value Definition
+Value can be tangible (ROI, IRR, payback period, ROA) or intangible (customer satisfaction, innovation, social impact).
+Value Maximization
+Goes beyond cost control: align with strategy and track clear success indicators such as ROI and IRR.
+Funding
+How a project gets money: internal budgets, customer contracts, grants, or crowdfunding.
+Financial Constraints
+Budget is the main limit, but also CapEx vs OpEx, fiscal-year allocation, and quarterly budgets in agile.
+Project Budget
+Built from approved work estimates plus reserves, shaped by policies, governance, and regulations.
+Cost Baseline
+Approved time-phased budget, excluding management reserve; changed only through formal change control.
+Reserves
+Contingency: for known risks. Management: for unknown-unknowns, released by senior management.
+Cost Measurement
+Costs come mainly from resources; stakeholders measure them at commitment, order, delivery, or when incurred.
+Source: PMBOK Guide 8th Ed., Sec. 2.4.1 Key Concepts (printed pp. 59-61).
+
+The 4 Finance Processes: What Each One Does
+1  Plan Financial Management
+Defines how project revenues and expenses will be estimated, budgeted, managed, monitored, and controlled, aligned with objectives and strategy. Performed once up front or at predefined points.
+Key outputs: Financial management plan, funding strategy
+2  Estimate Costs
+Develops an approximation of the cost of resources needed to complete project work. Performed periodically as needed. Techniques: analogous, parametric, bottom-up, and multipoint estimating.
+Key outputs: Cost estimates, basis of estimates, project document updates
+3  Develop Budget
+Aggregates the estimated costs of activities or work packages to establish an authorized cost baseline for monitoring performance. Performed once or at predefined points.
+Key outputs: Cost baseline, project funding requirements, project document updates
+4  Monitor & Control Finances
+Tracks expenditures, updates financial records, and manages changes to the cost baseline and revenue forecasts. Variance analysis compares actual vs planned costs; earned value analysis is used.
+Key outputs: Work performance information, revenue and cost forecasts, change requests, funding proposals, plan updates
+Source: PMBOK 8, Sec. 2.4.2 (printed pp. 61-65).
+
+Finance: Tailoring Considerations
+Product
+Tailoring Consideration: Heavily regulated industries need more formal finance controls, e.g. SOX or GDPR compliance.
+What It Means for Finance: Financial and pharmaceutical projects: multiphase processes affect how finances are planned and tracked.
+Development approach
+Tailoring Consideration: Iterative approaches flatten the spend curve; use time-phased budgeting and continuous funding assessment.
+What It Means for Finance: Adaptive life cycle: contracts and budget are adjusted often to match the iteration cadence.
+Procurement strategy
+Tailoring Consideration: Make-or-buy ties to procurement: choose fixed-price or T&M by risk distribution and cost certainty.
+What It Means for Finance: Align financial processes with the procurement strategy to minimize the risk of cost overruns.
+Resource availability
+Tailoring Consideration: Constraints in people or physical and virtual resources can raise actual and forecasted costs.
+What It Means for Finance: Watch wages, training, expedited shipping, rental surcharges, and late-delivery penalties.
+
+Small project: conservative budget with contingency and management reserves. Government project: larger reserve buffer for public accountability.
+Source: PMBOK Guide 8th Ed., Sec. 2.4.3 Tailoring Considerations (printed pp. 65-66).
+
+
+## Stakeholder
+The Stakeholders performance domain addresses the processes and tools related to stakeholder Engagement, starting from the identification of stakeholders through the monitoring of their engagement during the whole life cycle of the project.  (PMBOK 8, Sec. 2.5, p. 67)
+Stakeholder engagement
+encompasses the activities conducted to identify and analyze stakeholder needs and manage expectations and communications to foster stakeholder support.
+Stakeholder satisfaction
+maintaining a focus on continuous communication with all stakeholders, including customers, end users, managers, executives, and team members
+Team engagement
+The project team members are also critical stakeholders and should be treated as such. The work done and accomplished during the project comes from the team
+Communications Management
+The way of communicating should be tailored based on the needs and best fit for the stakeholders
+Data-driven decision-making
+Effective decision-making is a critical responsibility for project managers, especially when securing timely decisions from stakeholders.
+Vendor and supplier management/procurement
+Vendors and suppliers are important stakeholders in projects where external resources are involved.
+Source: PMBOK Guide 8th Ed., Sec. 2.5.1 Key Concepts (printed pp. 68-69).
+
+The Stakeholder Processes
+1 Identify Stakeholders
+Involves selecting the individuals, groups, or organizations
+that have a stake in the project. 
+Key outputs: Stakeholder register, Change requests, Project management plan Updates, Project document updates
+2 Plan Stakeholder Engagement
+The process of developing strategies to engage identified project stakeholders based on their needs, expectations, and potential impact on the project. 
+Key outputs: Project management plan update
+3 Plan Communications Management
+involves the activities to plan how to communicate
+with the identified stakeholders, both inside and outside the team.
+Key outputs: Project management plan updates
+4 Manage Stakeholder Engagement
+process of communicating and working with stakeholders.
+Key outputs: Change requests, Project management plan updates
+5 Manage Communications
+involves setting up and conducting communications with stakeholders both inside and outside the team
+Key outputs: project communications, project management plan updates
+6  Monitor Stakeholder Engagement
+involves assessing the effectiveness of stakeholder
+engagement efforts. 
+Key outputs:  Work performance
+information, Change requests, Project management plan
+updates
+7 Monitor Communications
+process of ensuring the information needs of the project and its stakeholders are met.
+Key outputs: Work performance
+information, Change requests, Project management plan
+updates
+
+## Resources
+The Resources performance domain refers to how effectively and efficiently a project team plans for and utilizes its available resources. (PMBOK 8, Sec. 2.6, p. 79)
+Project manager
+The project manager, as a leader of the project team, is responsible for team formation and operation as an effective group.
+Resource manager
+The resource manager is an individual with management authority over one or more resources.
+Human resources (project team members)
+Human resources consist of individuals with assigned roles and responsibilities who work collectively to achieve a shared project goal within the project team.
+Physical, material, or virtual resources
+These resources refer to any resource that is not a person. 
+Source: PMBOK Guide 8th Ed., Sec. 2.6.1 Key Concepts (printed pp. 79-80).
+
+The process of guiding, developing, and managing the team to enhance performance and achieve project goals
+Key outputs: Team performance
+Assessments,  Change requests,  Project management plan updates
+
+
+The Resource Processes
+1 Plan Resource Management
+The process of defining how to estimate, acquire, lead, and
+utilize physical, virtual, or team resources
+Key outputs:  Project management plan updates, Team Charter
+2 Estimate Resources
+The process of estimating team resources and the type and
+quantities of physical or virtual resources necessary to perform project work.
+Key outputs: Resource Requirements, basis of estimates, resource breakdown structure
+3 Acquire Resources
+The process of obtaining the team, physical, or virtual resources necessary to complete project work, which is based on the activity list.
+Key outputs: Physical or virtual resource assignment, Project team assignments, Resource calendars, Change requests
+4 Lead the Team
+The process of guiding, developing, and managing the team to enhance performance and achieve project goals
+Key outputs: team performance, assessments, change requests, project management plan updates
+5 Monitor & Control Resourcing
+The process of ensuring that the physical or virtual resources assigned and allocated to the project are available as planned
+Key outputs:  Work performance information, Change requests, Project management plan updates
+
+## Risk
+Risk: Building Resilience Against Uncertainty
+Risk builds project resilience: the ability to anticipate, prepare for, respond to, and adapt to risks and disruptions. (PMBOK 8, Sec. 2.7, p. 92)
+Risk
+Uncertain event with a positive (opportunity) or negative (threat) effect on objectives. Written as cause, event, consequence.
+Issue
+A condition that has already occurred and needs action now; a risk is a potential future problem.
+Overall Risk
+Effect of uncertainty on the project as a whole; if too high, the organization may cancel the project.
+Appetite & Threshold
+Appetite: uncertainty accepted for a reward. Threshold: acceptable variation, e.g. +5% on a cost objective.
+Risk Exposure
+Aggregate measure of the potential impact of all risks at a given point in time.
+Risk Response
+Project Resilience
+Ability to absorb impacts and recover quickly, including from unknown-unknowns and black swan events.
+Uncertainty
+Ambiguity is not knowing what to expect; uncertainty is lack of understanding. Many resolve with more information.
+Source: PMBOK Guide 8th Ed., Sec. 2.7.1 Key Concepts (printed pp. 92-94).
+
+The 6 Risk Processes: What Each One Does
+1  Plan Risk Management
+Defines how to conduct risk management activities. Starts when the project is conceived and is completed early in the project.
+Key outputs: Risk management plan, project management plan updates
+2  Identify Risks
+Recognizes negative and positive risks, separating real risks from issues and concerns. Iterative across the life cycle.
+Key outputs: Risk register, risk report, project document updates
+3  Perform Risk Analysis
+Qualitative analysis (probability and impact) plus quantitative analysis when needed, repeated throughout the project.
+Key outputs: Risk register, risk report, assumption log and issue log updates
+4  Plan Risk Responses
+Develops options, selects strategies, and agrees on actions for overall and individual risks; allocates reserves where needed.
+Key outputs: Change requests, plan updates, project document updates
+5  Implement Risk Responses
+Executes the agreed response plans so overall exposure, threats, and opportunities are handled as planned.
+Key outputs: Change requests, project document updates (risk register, issue log)
+6  Monitor Risks
+Tracks responses and identified risks, finds new risks, and evaluates how effective responses are. Keeps risk owners assigned.
+Key outputs: Work performance information, change requests, plan and document updates
+
+## Tailoring
+How to make PMBOK relevant to our project 
+Tailoring
+Define
+The deliberate adaptation of approach, governance, and processes to make them more
+suitable for the given environment and the work at hand. (PMBOK 8, Glossary, printed p. 273.)
+
+Tailoring Process
+Tailoring begins by selecting a development approach (e.g., predictive, adaptive, or hybrid), tailoring it for the organization and project, and finally, implementing its ongoing improvement.
+
+WHY
+there is no single approach that can be applied to all projects all of the time.
+HOW
+Analyzed and understood project environment.
+WHAT
+Life cycle and development approach selection, Processes, and Engagement
