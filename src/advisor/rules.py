@@ -436,6 +436,7 @@ def evaluate_profit_loss(processed_data):
 
 def evaluate_project(processed_data):
     return {
+        "context": get_project_context(processed_data),
         "duration": evaluate_duration(processed_data),
         "progress": evaluate_progress(processed_data),
         "material": evaluate_material(processed_data),
