@@ -4,6 +4,7 @@ from alokasi_agent.llm import complete
 
 from advisor.data_processor import process_project_health
 from advisor.rules import evaluate_project
+from advisor.pmbok import pick_sections
 
 SYSTEM_PROMPT = """
 You are a project advisor for the PMO.
@@ -51,12 +52,18 @@ Tindakan:
 Give fewer than 3 actions if the findings do not support 3.
 """
 
-def generate_advice(findings):
+def generate_advice(findings, sections):
+  system = SYSTEM_PROMPT
+  if sections:
+    reference = "\n\n".join(f"## {name}\n{text}" for name, text in sections.items())
+    system += "\nReference for actions (general guidance, not facts about this project):\n" + reference
+
   messages = [
-    { "role": "system", "content": (SYSTEM_PROMPT)},
+    {"role": "system", "content": system},
     {"role": "user", "content": json.dumps(findings)},
   ]
   response = complete(messages)
+  print("Usage:", response.get("usage"))
   return response["choices"][0]["message"]["content"]
 
 def run_advisor(response_data):
@@ -64,5 +71,6 @@ def run_advisor(response_data):
   if processed_data is None:
     return None
   findings = evaluate_project(processed_data)
+  sections = pick_sections(findings)
 
-  return generate_advice(findings)
+  return generate_advice(findings, sections)
